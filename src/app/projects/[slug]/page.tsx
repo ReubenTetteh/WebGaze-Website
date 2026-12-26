@@ -7,9 +7,9 @@ import ProjectHeroPreview from "@/components/sections/ProjectHeroPreview";
 import { getProject, portfolioProjects } from "@/lib/projects";
 
 type ProjectDetailPageProps = {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 };
 
 export function generateStaticParams() {
@@ -27,8 +27,9 @@ export function generateStaticParams() {
     .map((project) => ({ slug: project.slug }));
 }
 
-export function generateMetadata({ params }: ProjectDetailPageProps): Metadata {
-  const project = getProject(params.slug);
+export async function generateMetadata({ params }: ProjectDetailPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const project = getProject(slug);
 
   if (!project) {
     return {};
@@ -49,8 +50,9 @@ export function generateMetadata({ params }: ProjectDetailPageProps): Metadata {
   };
 }
 
-export default function ProjectDetailPage({ params }: ProjectDetailPageProps) {
-  const project = getProject(params.slug);
+export default async function ProjectDetailPage({ params }: ProjectDetailPageProps) {
+  const { slug } = await params;
+  const project = getProject(slug);
 
   if (!project) {
     notFound();
