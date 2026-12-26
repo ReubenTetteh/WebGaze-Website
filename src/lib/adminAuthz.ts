@@ -18,7 +18,7 @@ import { ADMIN_COOKIE, sessionToken } from "@/lib/adminAuth";
  */
 export async function requireAdmin(): Promise<void> {
   const expected = await sessionToken();
-  const got = cookies().get(ADMIN_COOKIE)?.value;
+  const got = (await cookies()).get(ADMIN_COOKIE)?.value;
   if (!expected || !got || got !== expected) {
     throw new Error("Unauthorized");
   }
