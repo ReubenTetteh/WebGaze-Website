@@ -17,7 +17,7 @@ function StackCard({
   project: PortfolioProject;
   index: number;
   total: number;
-  containerRef: React.RefObject<HTMLDivElement>;
+  containerRef: React.RefObject<HTMLDivElement | null>;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
