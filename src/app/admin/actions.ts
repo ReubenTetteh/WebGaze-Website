@@ -15,6 +15,6 @@ export async function setLeadStatus(id: number, status: string) {
 }
 
 export async function logout() {
-  cookies().set(ADMIN_COOKIE, "", { path: "/", maxAge: 0 });
+  (await cookies()).set(ADMIN_COOKIE, "", { path: "/", maxAge: 0 });
   redirect("/admin/login");
 }
