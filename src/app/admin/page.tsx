@@ -52,10 +52,11 @@ function NotConfigured() {
 
 type SearchParams = { status?: string; type?: string };
 
-export default async function AdminPage({ searchParams }: { searchParams: SearchParams }) {
+export default async function AdminPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
+  const query = await searchParams;
   const configured = isDbConfigured();
-  const status = searchParams.status ?? "all";
-  const type = searchParams.type ?? "all";
+  const status = query.status ?? "all";
+  const type = query.type ?? "all";
 
   const [stats, leads] = configured
     ? await Promise.all([getLeadStats(), getLeads({ status, type })])
